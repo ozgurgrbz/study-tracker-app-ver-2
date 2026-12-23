@@ -429,7 +429,7 @@
         <!-- Add Session Form -->
         <div class="card">
           <h2>Add Study Session</h2>
-          <form id="studyForm" novalidate>
+          <form id="studyForm" >
             <label>
               Subject
               <input id="subject" type="text" placeholder="e.g. Machine Learning" required autocomplete="off" />
@@ -544,7 +544,7 @@
     /* ─────────────────────────────────────────
        Init
     ───────────────────────────────────────── */
-    dateInput.valueAsDate = new Date();
+    dateInput.value = new Date().toLocaleDateString("en-CA");
     goalInput.value = weeklyGoal;
 
     document.getElementById("todayText").textContent = new Date().toLocaleDateString(undefined, {
@@ -675,7 +675,7 @@
     // Single delegated listener — avoids XSS-risky inline onclick
     sessionList.addEventListener("click", e => {
       const btn = e.target.closest(".js-delete");
-      if (!btn) return;
+      if (!btn || !confirm("Delete this session?")) return;
       const id = btn.dataset.id;
       sessions = sessions.filter(s => s.id !== id);
       saveSessions();
@@ -726,7 +726,7 @@
         const d = new Date();
         d.setDate(d.getDate() - i);
         d.setHours(0, 0, 0, 0);
-        const key = d.toISOString().slice(0, 10);
+        const key = d.toLocaleDateString("en-CA");
         const label = d.toLocaleDateString(undefined, { weekday: "short" });
         const mins  = sessions
           .filter(s => s.date === key)
@@ -820,7 +820,7 @@
       sessions.push(newSession);
       saveSessions();
       form.reset();
-      dateInput.valueAsDate = new Date();
+      dateInput.value = new Date().toLocaleDateString("en-CA");
       focusInput.value = "Good";
       renderApp();
     });
